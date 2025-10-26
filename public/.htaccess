@@ -1,0 +1,27 @@
+# Configuración de seguridad para la carpeta public
+# Denegar acceso a archivos sensibles
+<Files "*.php">
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+# Denegar acceso a archivos de configuración
+<FilesMatch "\.(sql|log|ini|conf)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Configurar reescritura de URLs
+RewriteEngine On
+
+# Redirigir todas las peticiones a index.php si el archivo no existe
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Configurar headers de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
