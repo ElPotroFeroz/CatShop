@@ -60,7 +60,7 @@ class ProductoController {
     }
 
     public function add() {
-        if (isset($_POST)) {
+        if (!empty($_POST)) {
             $producto = new Producto();
             //Introducimos los primeros valores a la instancia
             $producto->setNombre($_POST['nombre']);

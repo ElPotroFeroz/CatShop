@@ -20,7 +20,7 @@ class UsuarioController {
     }
 
     public function saveUsuario() {
-        if(isset($_POST)){
+        if(!empty($_POST)){
             $usuario = new Usuario();
             $usuario->setNombre($_POST['nombre']);
             $usuario->setApellidos($_POST['apellidos']);
