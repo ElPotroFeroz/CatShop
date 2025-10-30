@@ -98,6 +98,11 @@ class Usuario {
 
     public function login($email, $password) {
         $resultado = false;
+        $password = trim($password);
+        
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return false;
+        }
         //Consulta a la BBDD
         $sql = "SELECT * from usuarios where email = '$email';";
         $login = $this->db->query($sql);
